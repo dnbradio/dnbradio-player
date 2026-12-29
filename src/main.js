@@ -5,6 +5,7 @@ import store from "../store/index.js";
 import playerPlugin from "../plugins/player.js";
 import djPlugin from "../plugins/dj.js";
 import sourcePlugin from "../plugins/source-attribution.js";
+import campaignPlugin from "../plugins/campaign-attribution.js";
 import UiIcon from "../components/ui/Icon.vue";
 import Spinner from "../components/ui/Spinner.vue";
 import { trackHistory } from "../lib/history.js";
@@ -49,5 +50,10 @@ playerPlugin(
   },
   inject,
 );
+campaignPlugin({
+  route: router.currentRoute.value,
+  router,
+  store,
+});
 trackHistory();
 app.mount("#app");
